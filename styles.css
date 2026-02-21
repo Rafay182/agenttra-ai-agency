@@ -1,0 +1,947 @@
+/* ===== VARIABLES ===== */
+:root {
+    /* STRICT BLACK & WHITE THEME */
+    --black: #050505;
+    --white: #FAFAFA;
+    --gray-dark: #1A1A1A;
+    --gray-light: #EAEAEA;
+    --gray-border: #2A2A2A;
+
+    --font-main: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --shadow-dark: 0 10px 40px rgba(0, 0, 0, 0.8);
+    --glow: 0 0 20px rgba(255, 255, 255, 0.1);
+
+    --container-max: 1200px;
+}
+
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--black);
+    color: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Light Background Helper for Sections */
+.bg-light {
+    background-color: var(--white);
+    color: var(--black);
+}
+
+.bg-light .section-title {
+    color: var(--black);
+}
+
+/* ===== LAYOUT ===== */
+.container {
+    width: 90%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+}
+
+.section {
+    padding: 6rem 0;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mt-5 {
+    margin-top: 2rem;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1,
+h2,
+h3,
+h4 {
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+}
+
+.section-title {
+    font-size: 2.8rem;
+    margin-bottom: 3.5rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    position: relative;
+    display: inline-block;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 3px;
+    background-color: var(--black);
+}
+
+body:not(.bg-light) .section-title::after {
+    background-color: var(--white);
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9rem 2.2rem;
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border-radius: 50px;
+    /* Pill shape for modern look */
+    border: 2px solid transparent;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-primary {
+    background-color: var(--white);
+    color: var(--black);
+    border-color: var(--white);
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+    background-color: transparent;
+    color: var(--white);
+}
+
+.btn-large {
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--white);
+    border-color: var(--white);
+}
+
+.btn-outline:hover {
+    background-color: var(--white);
+    color: var(--black);
+}
+
+.bg-light .btn-outline {
+    color: var(--black);
+    border-color: var(--black);
+}
+
+.bg-light .btn-outline:hover {
+    background-color: var(--black);
+    color: var(--white);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ===== HEADER ===== */
+.header {
+    background-color: rgba(5, 5, 5, 0.85);
+    /* More transparent for glassmorphism */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: var(--transition);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 55px;
+    /* We now have a true transparent PNG, so we just let it sit naturally.
+       Because the header is dark, we just invert it once to make it white! */
+    filter: invert(1);
+    transition: var(--transition);
+}
+
+.logo img:hover {
+    transform: scale(1.05);
+}
+
+/* Ensure the background light doesn't mess with it - though we don't use light bg headers currently */
+.bg-light .logo img {
+    filter: none;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--white);
+    transition: var(--transition);
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+/* ===== HERO ===== */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding-top: 80px;
+    background: radial-gradient(circle at 50% 30%, #151515 0%, var(--black) 100%);
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: 0 0, 20px 20px;
+    opacity: 0.8;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hero .container {
+    position: relative;
+    z-index: 10;
+}
+
+.hero-title {
+    font-size: 4.5rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    letter-spacing: -1px;
+    animation: fadeUp 1s ease-out;
+}
+
+.hero-title span {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--white);
+    display: inline-block;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    max-width: 650px;
+    margin: 0 auto 3rem auto;
+    color: #b0b0b0;
+    font-weight: 400;
+    animation: fadeUp 1s ease-out 0.2s both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== SERVICES GRID ===== */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+}
+
+.service-card {
+    background-color: var(--white);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 3rem 2.5rem;
+    text-align: center;
+    transition: var(--transition);
+    position: relative;
+    z-index: 1;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--black) 0%, #111 100%);
+    border-radius: 12px;
+    z-index: -1;
+    transition: var(--transition);
+    opacity: 0;
+    /* Hidden initially since card is white */
+}
+
+.bg-light .service-card {
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    /* Make card turn black on hover, revealing text as white */
+}
+
+.service-card:hover::before {
+    opacity: 1;
+    transform: translate(8px, 8px);
+    /* Subtle offset shadow effect via before block */
+}
+
+.service-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 1.2rem;
+    color: var(--black);
+    transition: var(--transition);
+}
+
+.service-card p {
+    color: var(--gray-dark);
+    font-size: 1.05rem;
+    transition: var(--transition);
+}
+
+/* The magic text color flip when background goes black on hover */
+.service-card:hover h3,
+.service-card:hover p {
+    color: var(--white);
+}
+
+/* ===== ABOUT ===== */
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    border-left: 4px solid var(--white);
+    padding-left: 2rem;
+}
+
+.about-text h3 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.about-text p {
+    margin-bottom: 1rem;
+    color: #ccc;
+}
+
+.about-text strong {
+    color: var(--white);
+    display: block;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+/* ===== SCROLLBAR STYLING ===== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--black);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gray-border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* ===== MULTI-STEP MODAL & FORMS ===== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition);
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--black);
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 3rem;
+    border-radius: 16px;
+    position: relative;
+    transform: translateY(30px) scale(0.95);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+.modal-overlay.active .modal {
+    transform: translateY(0) scale(1);
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--gray-dark);
+    transition: var(--transition);
+}
+
+.close-btn:hover {
+    color: var(--black);
+    transform: rotate(90deg);
+}
+
+.modal-header h2 {
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    letter-spacing: -0.5px;
+}
+
+/* Progress bar inside modal */
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background-color: #EAEAEA;
+    margin-bottom: 2.5rem;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background-color: var(--black);
+    width: 33%;
+    /* Start at step 1 */
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Form Steps */
+.step {
+    display: none;
+    animation: fadeInStep 0.5s ease forwards;
+}
+
+.step.active {
+    display: block;
+}
+
+@keyframes fadeInStep {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.form-group {
+    margin-bottom: 1.8rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--gray-dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    font-family: var(--font-main);
+    border: 2px solid transparent;
+    background-color: #F0F0F0;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: var(--black);
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--black);
+    background-color: var(--white);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2.5rem;
+    gap: 1rem;
+}
+
+.modal-footer .btn {
+    flex: 1;
+}
+
+/* Calendar Styles */
+.calendar-hint {
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    color: var(--gray-dark);
+}
+
+.calendar-wrapper {
+    border: 1px solid #EAEAEA;
+    border-radius: 12px;
+    padding: 1.5rem;
+    background: #fff;
+    margin-bottom: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.02);
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.cal-nav {
+    background: #F0F0F0;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    font-weight: bold;
+    padding: 0.5rem 0.8rem;
+    border-radius: 6px;
+    transition: var(--transition);
+}
+
+.cal-nav:hover {
+    background: var(--black);
+    color: var(--white);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    gap: 8px;
+}
+
+.days-header {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+}
+
+.date-cell {
+    padding: 0.6rem 0;
+    cursor: pointer;
+    border-radius: 8px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    font-weight: 600;
+}
+
+.date-cell:hover:not(.disabled) {
+    background-color: #F0F0F0;
+    transform: scale(1.1);
+}
+
+.date-cell.disabled {
+    color: #ccc;
+    cursor: not-allowed;
+    font-weight: 400;
+}
+
+.date-cell.selected {
+    background-color: var(--black);
+    color: var(--white);
+    transform: scale(1.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Time Slots */
+.slot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 1.5rem;
+}
+
+.time-btn {
+    padding: 1rem;
+    background-color: #fff;
+    border: 2px solid #EAEAEA;
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-weight: 700;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.time-btn:hover {
+    border-color: var(--black);
+    transform: translateY(-2px);
+}
+
+.time-btn.selected {
+    background-color: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ===== MARQUEE ===== */
+.tools {
+    overflow: hidden;
+}
+
+.marquee-wrapper {
+    width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    /* full width bleed */
+    overflow: hidden;
+    padding: 3rem 0;
+    background-color: var(--white);
+    position: relative;
+    white-space: nowrap;
+}
+
+/* Subtle gradient fades on the edges of the marquee for premium feel */
+.marquee-wrapper::before,
+.marquee-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 15%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.marquee-wrapper::before {
+    left: 0;
+    background: linear-gradient(to right, var(--white), transparent);
+}
+
+.marquee-wrapper::after {
+    right: 0;
+    background: linear-gradient(to left, var(--white), transparent);
+}
+
+.marquee-content {
+    display: inline-flex;
+    animation: scroll 25s linear infinite;
+    gap: 5rem;
+    padding: 0 2.5rem;
+    align-items: center;
+}
+
+.marquee-wrapper:hover .marquee-content {
+    animation-play-state: paused;
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+
+    /* Translates by half, requiring exact duplication of items */
+}
+
+.tool-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--black);
+}
+
+.tool-item img {
+    height: 40px;
+    width: 40px;
+}
+
+.placeholder-icon {
+    width: 40px;
+    height: 40px;
+    background-color: var(--black);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border-radius: 4px;
+    font-size: 1.2rem;
+}
+
+
+/* ===== FOOTER ===== */
+.footer {
+    padding: 3rem 0;
+    border-top: 1px solid var(--gray-border);
+}
+
+.footer p {
+    color: #888;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+}
+
+.footer-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: #b0b0b0;
+}
+
+/* ===== RESPONSIVE GLOBALS ===== */
+
+/* Large Tablets & Small Desktops */
+@media (max-width: 1024px) {
+    .section-title {
+        font-size: 2.4rem;
+    }
+
+    .hero-title {
+        font-size: 3.8rem;
+    }
+
+    .grid {
+        gap: 1.5rem;
+    }
+
+    .service-card {
+        padding: 2rem;
+    }
+
+    .marquee-content {
+        gap: 3rem;
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .logo img {
+        height: 45px;
+    }
+
+    .nav {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav a {
+        font-size: 0.8rem;
+    }
+
+    .hero {
+        text-align: center;
+        padding-top: 120px;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.05rem;
+        margin-bottom: 2rem;
+    }
+
+    .btn-large {
+        padding: 0.8rem 1.6rem;
+        font-size: 0.9rem;
+    }
+
+    .section {
+        padding: 4rem 0;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        letter-spacing: 2px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal {
+        width: 95%;
+        padding: 1.5rem;
+    }
+
+    .modal-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .modal-footer {
+        flex-direction: column-reverse;
+        gap: 0.8rem;
+    }
+
+    .marquee-wrapper {
+        top: 1rem;
+        padding: 2rem 0;
+    }
+
+    .tool-item {
+        font-size: 1.2rem;
+    }
+
+    .tool-item img {
+        height: 30px;
+        width: 30px;
+    }
+
+    .placeholder-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 1rem;
+    }
+
+    .calendar-grid {
+        gap: 4px;
+    }
+
+    .date-cell {
+        width: 35px;
+        height: 35px;
+    }
+
+    /* Modify mobile modal calendar behavior */
+    .slot-grid {
+        grid-template-columns: 1fr;
+    }
+}
